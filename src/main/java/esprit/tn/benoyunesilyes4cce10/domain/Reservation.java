@@ -1,5 +1,6 @@
 package esprit.tn.benoyunesilyes4cce10.domain;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 import java.time.LocalDate;
 import lombok.Getter;
@@ -26,6 +27,7 @@ public class Reservation {
     private Client client;
 
     // Côté inverse du OneToOne
+    @JsonIgnore
     @OneToOne(mappedBy = "reservation")
     private Contrat contrat;
 

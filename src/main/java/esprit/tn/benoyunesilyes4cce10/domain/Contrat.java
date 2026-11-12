@@ -33,6 +33,15 @@ public class Contrat {
     public void addPaiement(Paiement p) { paiements.add(p); p.setContrat(this); }
     public void removePaiement(Paiement p) { paiements.remove(p); p.setContrat(null); }
 
+    public void setPaiements(Set<Paiement> paiements) {
+        this.paiements.clear();
+        if (paiements != null) {
+            for (Paiement paiement : paiements) {
+                addPaiement(paiement);
+            }
+        }
+    }
+
     // Setter explicite : synchronise le côté inverse du OneToOne
     public void setReservation(Reservation reservation) {
         this.reservation = reservation;

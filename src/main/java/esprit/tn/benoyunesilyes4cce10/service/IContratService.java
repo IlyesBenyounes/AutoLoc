@@ -5,6 +5,7 @@ import esprit.tn.benoyunesilyes4cce10.domain.Contrat;
 
 public interface IContratService {
     Contrat add(Contrat contrat);
+    Contrat addWithPayments(Contrat contrat);
     List<Contrat> getAll();
     Contrat getById(Long id);
     Contrat update(Contrat contrat);

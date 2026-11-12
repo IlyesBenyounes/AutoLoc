@@ -21,6 +21,12 @@ public class ContratController {
         return contratService.add(contrat);
     }
 
+    @PostMapping("/paiements")
+    @ResponseStatus(HttpStatus.CREATED)
+    public Contrat addWithPayments(@RequestBody Contrat contrat) {
+        return contratService.addWithPayments(contrat);
+    }
+
     @GetMapping
     public List<Contrat> getAll() {
         return contratService.getAll();

@@ -1,5 +1,6 @@
 package esprit.tn.benoyunesilyes4cce10.domain;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 import java.math.BigDecimal;
 import java.util.HashSet;
@@ -31,6 +32,7 @@ public class Vehicule {
     private Agence agence;
 
     // Pas de setter : avec orphanRemoval, remplacer la collection provoque une erreur Hibernate
+    @JsonIgnore
     @Setter(AccessLevel.NONE)
     @OneToMany(mappedBy = "vehicule", cascade = CascadeType.ALL, orphanRemoval = true)
     private Set<Maintenance> maintenances = new HashSet<>();
@@ -42,6 +44,7 @@ public class Vehicule {
             inverseJoinColumns = @JoinColumn(name = "equipement_id"))
     private Set<Equipement> equipements = new HashSet<>();
 
+    @JsonIgnore
     @Setter(AccessLevel.NONE)
     @OneToMany(mappedBy = "vehicule")
     private Set<Reservation> reservations = new HashSet<>();

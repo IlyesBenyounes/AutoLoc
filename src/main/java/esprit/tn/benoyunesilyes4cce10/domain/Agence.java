@@ -1,5 +1,6 @@
 package esprit.tn.benoyunesilyes4cce10.domain;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 import java.util.HashSet;
 import java.util.Set;
@@ -17,9 +18,11 @@ public class Agence {
     private String adresse;
     private String telephone;
 
+    @JsonIgnore
     @OneToMany(mappedBy = "agence")
     private Set<Employe> employes = new HashSet<>();
 
+    @JsonIgnore
     @OneToMany(mappedBy = "agence")
     private Set<Vehicule> vehicules = new HashSet<>();
 
