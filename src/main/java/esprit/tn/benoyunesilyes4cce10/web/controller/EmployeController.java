@@ -1,12 +1,19 @@
 package esprit.tn.benoyunesilyes4cce10.web.controller;
 
+import esprit.tn.benoyunesilyes4cce10.service.IEmployeService;
+import esprit.tn.benoyunesilyes4cce10.web.dto.EmployeDto;
+import java.util.List;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
-import org.springframework.web.bind.annotation.*;
-import esprit.tn.benoyunesilyes4cce10.domain.Employe;
-import esprit.tn.benoyunesilyes4cce10.service.IEmployeService;
-
-import java.util.List;
+import org.springframework.web.bind.annotation.DeleteMapping;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.ResponseStatus;
+import org.springframework.web.bind.annotation.RestController;
 
 @RestController
 @RequestMapping("/api/employes")
@@ -17,22 +24,28 @@ public class EmployeController {
 
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    public Employe add(@RequestBody Employe employe) {
+    public EmployeDto add(@RequestBody EmployeDto employe) {
         return employeService.add(employe);
     }
 
     @GetMapping
-    public List<Employe> getAll() {
+    public List<EmployeDto> getAll() {
         return employeService.getAll();
     }
 
     @GetMapping("/{id}")
-    public Employe getById(@PathVariable Long id) {
+    public EmployeDto getById(@PathVariable Long id) {
         return employeService.getById(id);
     }
 
     @PutMapping
-    public Employe update(@RequestBody Employe employe) {
+    public EmployeDto update(@RequestBody EmployeDto employe) {
+        return employeService.update(employe);
+    }
+
+    @PutMapping("/{id}")
+    public EmployeDto updateById(@PathVariable Long id, @RequestBody EmployeDto employe) {
+        employe.setIdEmploye(id);
         return employeService.update(employe);
     }
 

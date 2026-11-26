@@ -1,12 +1,19 @@
 package esprit.tn.benoyunesilyes4cce10.web.controller;
 
+import esprit.tn.benoyunesilyes4cce10.service.IPaiementService;
+import esprit.tn.benoyunesilyes4cce10.web.dto.PaiementDto;
+import java.util.List;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
-import org.springframework.web.bind.annotation.*;
-import esprit.tn.benoyunesilyes4cce10.domain.Paiement;
-import esprit.tn.benoyunesilyes4cce10.service.IPaiementService;
-
-import java.util.List;
+import org.springframework.web.bind.annotation.DeleteMapping;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.ResponseStatus;
+import org.springframework.web.bind.annotation.RestController;
 
 @RestController
 @RequestMapping("/api/paiements")
@@ -17,22 +24,28 @@ public class PaiementController {
 
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    public Paiement add(@RequestBody Paiement paiement) {
+    public PaiementDto add(@RequestBody PaiementDto paiement) {
         return paiementService.add(paiement);
     }
 
     @GetMapping
-    public List<Paiement> getAll() {
+    public List<PaiementDto> getAll() {
         return paiementService.getAll();
     }
 
     @GetMapping("/{id}")
-    public Paiement getById(@PathVariable Long id) {
+    public PaiementDto getById(@PathVariable Long id) {
         return paiementService.getById(id);
     }
 
     @PutMapping
-    public Paiement update(@RequestBody Paiement paiement) {
+    public PaiementDto update(@RequestBody PaiementDto paiement) {
+        return paiementService.update(paiement);
+    }
+
+    @PutMapping("/{id}")
+    public PaiementDto updateById(@PathVariable Long id, @RequestBody PaiementDto paiement) {
+        paiement.setIdPaiement(id);
         return paiementService.update(paiement);
     }
 

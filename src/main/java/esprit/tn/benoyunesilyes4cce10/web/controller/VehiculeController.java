@@ -1,5 +1,7 @@
 package esprit.tn.benoyunesilyes4cce10.web.controller;
 
+import esprit.tn.benoyunesilyes4cce10.service.IVehiculeService;
+import esprit.tn.benoyunesilyes4cce10.web.dto.VehiculeDto;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import java.util.List;
@@ -14,8 +16,6 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
-import esprit.tn.benoyunesilyes4cce10.domain.Vehicule;
-import esprit.tn.benoyunesilyes4cce10.service.IVehiculeService;
 
 @RestController
 @RequestMapping("/api/vehicules")
@@ -28,25 +28,31 @@ public class VehiculeController {
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
     @Operation(summary = "Créer un vehicule")
-    public Vehicule add(@RequestBody Vehicule vehicule) {
+    public VehiculeDto add(@RequestBody VehiculeDto vehicule) {
         return vehiculeService.add(vehicule);
     }
 
     @GetMapping
     @Operation(summary = "Lister les vehicules")
-    public List<Vehicule> getAll() {
+    public List<VehiculeDto> getAll() {
         return vehiculeService.getAll();
     }
 
     @GetMapping("/{id}")
     @Operation(summary = "Consulter un vehicule")
-    public Vehicule getById(@PathVariable Long id) {
+    public VehiculeDto getById(@PathVariable Long id) {
         return vehiculeService.getById(id);
     }
 
-    @PutMapping("/{id}")
+    @PutMapping
     @Operation(summary = "Modifier un vehicule")
-    public Vehicule update(@PathVariable Long id, @RequestBody Vehicule vehicule) {
+    public VehiculeDto update(@RequestBody VehiculeDto vehicule) {
+        return vehiculeService.update(vehicule);
+    }
+
+    @PutMapping("/{id}")
+    @Operation(summary = "Modifier un vehicule par identifiant")
+    public VehiculeDto updateById(@PathVariable Long id, @RequestBody VehiculeDto vehicule) {
         vehicule.setIdVehicule(id);
         return vehiculeService.update(vehicule);
     }
@@ -60,26 +66,26 @@ public class VehiculeController {
 
     @PutMapping("/{idVehicule}/agence/{idAgence}")
     @Operation(summary = "Affecter un vehicule à une agence")
-    public Vehicule assignAgence(@PathVariable Long idVehicule, @PathVariable Long idAgence) {
+    public VehiculeDto assignAgence(@PathVariable Long idVehicule, @PathVariable Long idAgence) {
         return vehiculeService.assignAgence(idVehicule, idAgence);
     }
 
     @PutMapping("/{idVehicule}/equipements/{idEquipement}")
     @Operation(summary = "Affecter un equipement à un vehicule")
-    public Vehicule assignEquipement(@PathVariable Long idVehicule, @PathVariable Long idEquipement) {
+    public VehiculeDto assignEquipement(@PathVariable Long idVehicule, @PathVariable Long idEquipement) {
         return vehiculeService.assignEquipement(idVehicule, idEquipement);
     }
 
     @DeleteMapping("/{idVehicule}/equipements/{idEquipement}")
     @Operation(summary = "Retirer un equipement d'un vehicule")
-    public Vehicule unassignEquipement(@PathVariable Long idVehicule, @PathVariable Long idEquipement) {
+    public VehiculeDto unassignEquipement(@PathVariable Long idVehicule, @PathVariable Long idEquipement) {
         return vehiculeService.unassignEquipement(idVehicule, idEquipement);
     }
 
     @PostMapping("/agence/{idAgence}")
     @ResponseStatus(HttpStatus.CREATED)
     @Operation(summary = "Créer un vehicule avec ses equipements et l'affecter à une agence")
-    public Vehicule addAndAssignAgence(@RequestBody Vehicule vehicule, @PathVariable Long idAgence) {
+    public VehiculeDto addAndAssignAgence(@RequestBody VehiculeDto vehicule, @PathVariable Long idAgence) {
         return vehiculeService.addAndAssignAgence(vehicule, idAgence);
     }
 }

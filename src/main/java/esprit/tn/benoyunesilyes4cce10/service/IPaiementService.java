@@ -1,12 +1,12 @@
 package esprit.tn.benoyunesilyes4cce10.service;
 
+import esprit.tn.benoyunesilyes4cce10.web.dto.PaiementDto;
 import java.util.List;
-import esprit.tn.benoyunesilyes4cce10.domain.Paiement;
 
 public interface IPaiementService {
-    Paiement add(Paiement paiement);
-    List<Paiement> getAll();
-    Paiement getById(Long id);
-    Paiement update(Paiement paiement);
+    PaiementDto add(PaiementDto paiement);
+    List<PaiementDto> getAll();
+    PaiementDto getById(Long id);
+    PaiementDto update(PaiementDto paiement);
     void delete(Long id);
 }

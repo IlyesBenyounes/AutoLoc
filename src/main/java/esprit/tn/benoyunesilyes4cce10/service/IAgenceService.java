@@ -1,12 +1,14 @@
 package esprit.tn.benoyunesilyes4cce10.service;
 
+import esprit.tn.benoyunesilyes4cce10.web.dto.AgenceDto;
 import java.util.List;
-import esprit.tn.benoyunesilyes4cce10.domain.Agence;
 
 public interface IAgenceService {
-    Agence add(Agence agence);
-    List<Agence> getAll();
-    Agence getById(Long id);
-    Agence update(Agence agence);
+    AgenceDto add(AgenceDto agence);
+    List<AgenceDto> getAll();
+    AgenceDto getById(Long id);
+    AgenceDto update(AgenceDto agence);
     void delete(Long id);
+    AgenceDto getByNom(String nom);
+    List<AgenceDto> getByVilleAndAdresse(String ville, String adresse);
 }

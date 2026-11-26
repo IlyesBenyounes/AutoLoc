@@ -1,12 +1,19 @@
 package esprit.tn.benoyunesilyes4cce10.web.controller;
 
+import esprit.tn.benoyunesilyes4cce10.service.IClientService;
+import esprit.tn.benoyunesilyes4cce10.web.dto.ClientDto;
+import java.util.List;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
-import org.springframework.web.bind.annotation.*;
-import esprit.tn.benoyunesilyes4cce10.domain.Client;
-import esprit.tn.benoyunesilyes4cce10.service.IClientService;
-
-import java.util.List;
+import org.springframework.web.bind.annotation.DeleteMapping;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.ResponseStatus;
+import org.springframework.web.bind.annotation.RestController;
 
 @RestController
 @RequestMapping("/api/clients")
@@ -17,22 +24,28 @@ public class ClientController {
 
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    public Client add(@RequestBody Client client) {
+    public ClientDto add(@RequestBody ClientDto client) {
         return clientService.add(client);
     }
 
     @GetMapping
-    public List<Client> getAll() {
+    public List<ClientDto> getAll() {
         return clientService.getAll();
     }
 
     @GetMapping("/{id}")
-    public Client getById(@PathVariable Long id) {
+    public ClientDto getById(@PathVariable Long id) {
         return clientService.getById(id);
     }
 
     @PutMapping
-    public Client update(@RequestBody Client client) {
+    public ClientDto update(@RequestBody ClientDto client) {
+        return clientService.update(client);
+    }
+
+    @PutMapping("/{id}")
+    public ClientDto updateById(@PathVariable Long id, @RequestBody ClientDto client) {
+        client.setIdClient(id);
         return clientService.update(client);
     }
 

@@ -1,16 +1,19 @@
 package esprit.tn.benoyunesilyes4cce10.service;
 
-import java.math.BigDecimal;
-import java.util.List;
-import lombok.RequiredArgsConstructor;
-import org.springframework.stereotype.Service;
-import org.springframework.transaction.annotation.Transactional;
 import esprit.tn.benoyunesilyes4cce10.domain.Contrat;
 import esprit.tn.benoyunesilyes4cce10.domain.Paiement;
 import esprit.tn.benoyunesilyes4cce10.domain.Reservation;
 import esprit.tn.benoyunesilyes4cce10.exception.ResourceNotFoundException;
 import esprit.tn.benoyunesilyes4cce10.repository.IContratRepository;
 import esprit.tn.benoyunesilyes4cce10.repository.IReservationRepository;
+import esprit.tn.benoyunesilyes4cce10.web.dto.ContratDto;
+import esprit.tn.benoyunesilyes4cce10.web.dto.PaiementDto;
+import esprit.tn.benoyunesilyes4cce10.web.mapper.DtoMapper;
+import java.math.BigDecimal;
+import java.util.List;
+import lombok.RequiredArgsConstructor;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 @Service
 @RequiredArgsConstructor
@@ -20,21 +23,16 @@ public class ContratServiceImpl implements IContratService {
     private final IReservationRepository reservationRepository;
 
     @Override
-    public Contrat add(Contrat contrat) {
-        return contratRepository.save(contrat);
+    @Transactional
+    public ContratDto add(ContratDto dto) {
+        Contrat contrat = buildContratFromDto(dto);
+        return DtoMapper.toDto(contratRepository.save(contrat));
     }
 
     @Override
     @Transactional(rollbackFor = Exception.class)
-    public Contrat addWithPayments(Contrat contrat) {
-        if (contrat.getReservation() == null || contrat.getReservation().getIdReservation() == null) {
-            throw new IllegalArgumentException("La réservation est obligatoire");
-        }
-        Long idReservation = contrat.getReservation().getIdReservation();
-        Reservation reservation = reservationRepository.findById(idReservation)
-                .orElseThrow(() -> new ResourceNotFoundException("Reservation", idReservation));
-        contrat.setReservation(reservation);
-
+    public ContratDto addWithPayments(ContratDto dto) {
+        Contrat contrat = buildContratFromDto(dto);
         Contrat saved = contratRepository.save(contrat);
 
         BigDecimal somme = BigDecimal.ZERO;
@@ -49,26 +47,79 @@ public class ContratServiceImpl implements IContratService {
                     "Somme des paiements (" + somme + ") différente du montant total ("
                             + saved.getMontantTotal() + "). Transaction annulée.");
         }
-        return saved;
+        return DtoMapper.toDto(saved);
     }
 
     @Override
-    public List<Contrat> getAll() {
-        return contratRepository.findAll();
+    @Transactional(readOnly = true)
+    public List<ContratDto> getAll() {
+        return contratRepository.findAll().stream()
+                .map(DtoMapper::toDto)
+                .toList();
     }
 
     @Override
-    public Contrat getById(Long id) {
-        return contratRepository.findById(id).orElse(null);
+    @Transactional(readOnly = true)
+    public ContratDto getById(Long id) {
+        return DtoMapper.toDto(findContrat(id));
     }
 
     @Override
-    public Contrat update(Contrat contrat) {
-        return contratRepository.save(contrat);
+    @Transactional
+    public ContratDto update(ContratDto dto) {
+        if (dto.getIdContrat() == null) {
+            throw new IllegalArgumentException("idContrat est obligatoire pour la mise à jour");
+        }
+        Contrat existing = findContrat(dto.getIdContrat());
+        DtoMapper.copyFields(dto, existing);
+        if (dto.getReservationId() != null) {
+            existing.setReservation(findReservation(dto.getReservationId()));
+        }
+        if (dto.getPaiements() != null) {
+            existing.getPaiements().clear();
+            attachPayments(dto, existing);
+        }
+        return DtoMapper.toDto(contratRepository.save(existing));
     }
 
     @Override
+    @Transactional
     public void delete(Long id) {
+        if (!contratRepository.existsById(id)) {
+            throw new ResourceNotFoundException("Contrat", id);
+        }
         contratRepository.deleteById(id);
+    }
+
+    private Contrat buildContratFromDto(ContratDto dto) {
+        if (dto.getReservationId() == null) {
+            throw new IllegalArgumentException("La réservation est obligatoire");
+        }
+        Contrat contrat = new Contrat();
+        DtoMapper.copyFields(dto, contrat);
+        contrat.setReservation(findReservation(dto.getReservationId()));
+        attachPayments(dto, contrat);
+        return contrat;
+    }
+
+    private void attachPayments(ContratDto dto, Contrat contrat) {
+        if (dto.getPaiements() == null) {
+            return;
+        }
+        for (PaiementDto paiementDto : dto.getPaiements()) {
+            Paiement paiement = new Paiement();
+            DtoMapper.copyFields(paiementDto, paiement);
+            contrat.addPaiement(paiement);
+        }
+    }
+
+    private Contrat findContrat(Long id) {
+        return contratRepository.findById(id)
+                .orElseThrow(() -> new ResourceNotFoundException("Contrat", id));
+    }
+
+    private Reservation findReservation(Long id) {
+        return reservationRepository.findById(id)
+                .orElseThrow(() -> new ResourceNotFoundException("Reservation", id));
     }
 }

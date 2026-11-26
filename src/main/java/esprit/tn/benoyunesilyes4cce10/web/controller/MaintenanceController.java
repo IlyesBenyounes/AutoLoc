@@ -1,12 +1,19 @@
 package esprit.tn.benoyunesilyes4cce10.web.controller;
 
+import esprit.tn.benoyunesilyes4cce10.service.IMaintenanceService;
+import esprit.tn.benoyunesilyes4cce10.web.dto.MaintenanceDto;
+import java.util.List;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
-import org.springframework.web.bind.annotation.*;
-import esprit.tn.benoyunesilyes4cce10.domain.Maintenance;
-import esprit.tn.benoyunesilyes4cce10.service.IMaintenanceService;
-
-import java.util.List;
+import org.springframework.web.bind.annotation.DeleteMapping;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.ResponseStatus;
+import org.springframework.web.bind.annotation.RestController;
 
 @RestController
 @RequestMapping("/api/maintenances")
@@ -17,22 +24,28 @@ public class MaintenanceController {
 
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    public Maintenance add(@RequestBody Maintenance maintenance) {
+    public MaintenanceDto add(@RequestBody MaintenanceDto maintenance) {
         return maintenanceService.add(maintenance);
     }
 
     @GetMapping
-    public List<Maintenance> getAll() {
+    public List<MaintenanceDto> getAll() {
         return maintenanceService.getAll();
     }
 
     @GetMapping("/{id}")
-    public Maintenance getById(@PathVariable Long id) {
+    public MaintenanceDto getById(@PathVariable Long id) {
         return maintenanceService.getById(id);
     }
 
     @PutMapping
-    public Maintenance update(@RequestBody Maintenance maintenance) {
+    public MaintenanceDto update(@RequestBody MaintenanceDto maintenance) {
+        return maintenanceService.update(maintenance);
+    }
+
+    @PutMapping("/{id}")
+    public MaintenanceDto updateById(@PathVariable Long id, @RequestBody MaintenanceDto maintenance) {
+        maintenance.setIdMaintenance(id);
         return maintenanceService.update(maintenance);
     }
 

@@ -1,12 +1,12 @@
 package esprit.tn.benoyunesilyes4cce10.service;
 
+import esprit.tn.benoyunesilyes4cce10.web.dto.ClientDto;
 import java.util.List;
-import esprit.tn.benoyunesilyes4cce10.domain.Client;
 
 public interface IClientService {
-    Client add(Client client);
-    List<Client> getAll();
-    Client getById(Long id);
-    Client update(Client client);
+    ClientDto add(ClientDto client);
+    List<ClientDto> getAll();
+    ClientDto getById(Long id);
+    ClientDto update(ClientDto client);
     void delete(Long id);
 }

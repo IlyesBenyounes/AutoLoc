@@ -1,39 +1,80 @@
 package esprit.tn.benoyunesilyes4cce10.service;
 
+import esprit.tn.benoyunesilyes4cce10.domain.Maintenance;
+import esprit.tn.benoyunesilyes4cce10.domain.Vehicule;
+import esprit.tn.benoyunesilyes4cce10.exception.ResourceNotFoundException;
+import esprit.tn.benoyunesilyes4cce10.repository.IMaintenanceRepository;
+import esprit.tn.benoyunesilyes4cce10.repository.IVehiculeRepository;
+import esprit.tn.benoyunesilyes4cce10.web.dto.MaintenanceDto;
+import esprit.tn.benoyunesilyes4cce10.web.mapper.DtoMapper;
 import java.util.List;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
-import esprit.tn.benoyunesilyes4cce10.domain.Maintenance;
-import esprit.tn.benoyunesilyes4cce10.repository.IMaintenanceRepository;
+import org.springframework.transaction.annotation.Transactional;
 
 @Service
 @RequiredArgsConstructor
 public class MaintenanceServiceImpl implements IMaintenanceService {
 
     private final IMaintenanceRepository maintenanceRepository;
+    private final IVehiculeRepository vehiculeRepository;
 
     @Override
-    public Maintenance add(Maintenance maintenance) {
-        return maintenanceRepository.save(maintenance);
+    @Transactional
+    public MaintenanceDto add(MaintenanceDto dto) {
+        if (dto.getVehiculeId() == null) {
+            throw new IllegalArgumentException("vehiculeId est obligatoire");
+        }
+        Maintenance maintenance = new Maintenance();
+        DtoMapper.copyFields(dto, maintenance);
+        maintenance.setVehicule(findVehicule(dto.getVehiculeId()));
+        return DtoMapper.toDto(maintenanceRepository.save(maintenance));
     }
 
     @Override
-    public List<Maintenance> getAll() {
-        return maintenanceRepository.findAll();
+    @Transactional(readOnly = true)
+    public List<MaintenanceDto> getAll() {
+        return maintenanceRepository.findAll().stream()
+                .map(DtoMapper::toDto)
+                .toList();
     }
 
     @Override
-    public Maintenance getById(Long id) {
-        return maintenanceRepository.findById(id).orElse(null);
+    @Transactional(readOnly = true)
+    public MaintenanceDto getById(Long id) {
+        return DtoMapper.toDto(findMaintenance(id));
     }
 
     @Override
-    public Maintenance update(Maintenance maintenance) {
-        return maintenanceRepository.save(maintenance);
+    @Transactional
+    public MaintenanceDto update(MaintenanceDto dto) {
+        if (dto.getIdMaintenance() == null) {
+            throw new IllegalArgumentException("idMaintenance est obligatoire pour la mise à jour");
+        }
+        Maintenance existing = findMaintenance(dto.getIdMaintenance());
+        DtoMapper.copyFields(dto, existing);
+        if (dto.getVehiculeId() != null) {
+            existing.setVehicule(findVehicule(dto.getVehiculeId()));
+        }
+        return DtoMapper.toDto(maintenanceRepository.save(existing));
     }
 
     @Override
+    @Transactional
     public void delete(Long id) {
+        if (!maintenanceRepository.existsById(id)) {
+            throw new ResourceNotFoundException("Maintenance", id);
+        }
         maintenanceRepository.deleteById(id);
+    }
+
+    private Maintenance findMaintenance(Long id) {
+        return maintenanceRepository.findById(id)
+                .orElseThrow(() -> new ResourceNotFoundException("Maintenance", id));
+    }
+
+    private Vehicule findVehicule(Long id) {
+        return vehiculeRepository.findById(id)
+                .orElseThrow(() -> new ResourceNotFoundException("Vehicule", id));
     }
 }

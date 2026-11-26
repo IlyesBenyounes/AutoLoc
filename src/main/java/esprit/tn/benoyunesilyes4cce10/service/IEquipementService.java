@@ -1,12 +1,12 @@
 package esprit.tn.benoyunesilyes4cce10.service;
 
+import esprit.tn.benoyunesilyes4cce10.web.dto.EquipementDto;
 import java.util.List;
-import esprit.tn.benoyunesilyes4cce10.domain.Equipement;
 
 public interface IEquipementService {
-    Equipement add(Equipement equipement);
-    List<Equipement> getAll();
-    Equipement getById(Long id);
-    Equipement update(Equipement equipement);
+    EquipementDto add(EquipementDto equipement);
+    List<EquipementDto> getAll();
+    EquipementDto getById(Long id);
+    EquipementDto update(EquipementDto equipement);
     void delete(Long id);
 }

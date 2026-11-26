@@ -10,7 +10,8 @@ import lombok.Setter;
 @Getter
 @Setter
 public class Reservation {
-    @Id @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long idReservation;
     private LocalDate dateDebut;
     private LocalDate dateFin;
@@ -26,10 +27,10 @@ public class Reservation {
     @JoinColumn(name = "client_id")
     private Client client;
 
-    // Côté inverse du OneToOne
     @JsonIgnore
     @OneToOne(mappedBy = "reservation")
     private Contrat contrat;
 
-    public Reservation() {}
+    public Reservation() {
+    }
 }

@@ -31,7 +31,6 @@ public class Vehicule {
     @JoinColumn(name = "agence_id")
     private Agence agence;
 
-    // Pas de setter : avec orphanRemoval, remplacer la collection provoque une erreur Hibernate
     @JsonIgnore
     @Setter(AccessLevel.NONE)
     @OneToMany(mappedBy = "vehicule", cascade = CascadeType.ALL, orphanRemoval = true)

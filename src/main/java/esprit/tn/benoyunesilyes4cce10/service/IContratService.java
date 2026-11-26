@@ -1,13 +1,13 @@
 package esprit.tn.benoyunesilyes4cce10.service;
 
+import esprit.tn.benoyunesilyes4cce10.web.dto.ContratDto;
 import java.util.List;
-import esprit.tn.benoyunesilyes4cce10.domain.Contrat;
 
 public interface IContratService {
-    Contrat add(Contrat contrat);
-    Contrat addWithPayments(Contrat contrat);
-    List<Contrat> getAll();
-    Contrat getById(Long id);
-    Contrat update(Contrat contrat);
+    ContratDto add(ContratDto contrat);
+    ContratDto addWithPayments(ContratDto contrat);
+    List<ContratDto> getAll();
+    ContratDto getById(Long id);
+    ContratDto update(ContratDto contrat);
     void delete(Long id);
 }

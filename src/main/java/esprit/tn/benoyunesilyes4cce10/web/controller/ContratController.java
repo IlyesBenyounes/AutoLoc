@@ -1,12 +1,19 @@
 package esprit.tn.benoyunesilyes4cce10.web.controller;
 
+import esprit.tn.benoyunesilyes4cce10.service.IContratService;
+import esprit.tn.benoyunesilyes4cce10.web.dto.ContratDto;
+import java.util.List;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
-import org.springframework.web.bind.annotation.*;
-import esprit.tn.benoyunesilyes4cce10.domain.Contrat;
-import esprit.tn.benoyunesilyes4cce10.service.IContratService;
-
-import java.util.List;
+import org.springframework.web.bind.annotation.DeleteMapping;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.ResponseStatus;
+import org.springframework.web.bind.annotation.RestController;
 
 @RestController
 @RequestMapping("/api/contrats")
@@ -17,28 +24,34 @@ public class ContratController {
 
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    public Contrat add(@RequestBody Contrat contrat) {
+    public ContratDto add(@RequestBody ContratDto contrat) {
         return contratService.add(contrat);
     }
 
     @PostMapping("/paiements")
     @ResponseStatus(HttpStatus.CREATED)
-    public Contrat addWithPayments(@RequestBody Contrat contrat) {
+    public ContratDto addWithPayments(@RequestBody ContratDto contrat) {
         return contratService.addWithPayments(contrat);
     }
 
     @GetMapping
-    public List<Contrat> getAll() {
+    public List<ContratDto> getAll() {
         return contratService.getAll();
     }
 
     @GetMapping("/{id}")
-    public Contrat getById(@PathVariable Long id) {
+    public ContratDto getById(@PathVariable Long id) {
         return contratService.getById(id);
     }
 
     @PutMapping
-    public Contrat update(@RequestBody Contrat contrat) {
+    public ContratDto update(@RequestBody ContratDto contrat) {
+        return contratService.update(contrat);
+    }
+
+    @PutMapping("/{id}")
+    public ContratDto updateById(@PathVariable Long id, @RequestBody ContratDto contrat) {
+        contrat.setIdContrat(id);
         return contratService.update(contrat);
     }
 
