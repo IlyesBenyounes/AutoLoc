@@ -9,4 +9,5 @@ public interface IReservationService {
     ReservationDto getById(Long id);
     ReservationDto update(ReservationDto reservation);
     void delete(Long id);
+    List<ReservationDto> getByClientEmail(String email);
 }

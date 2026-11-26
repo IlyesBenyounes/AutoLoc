@@ -78,6 +78,17 @@ public class ReservationServiceImpl implements IReservationService {
         reservationRepository.deleteById(id);
     }
 
+    @Override
+    @Transactional(readOnly = true)
+    public List<ReservationDto> getByClientEmail(String email) {
+        if (email == null || email.isBlank()) {
+            throw new IllegalArgumentException("L'email du client est obligatoire");
+        }
+        return reservationRepository.findByClient_Email(email).stream()
+                .map(DtoMapper::toDto)
+                .toList();
+    }
+
     private Reservation findReservation(Long id) {
         return reservationRepository.findById(id)
                 .orElseThrow(() -> new ResourceNotFoundException("Reservation", id));
